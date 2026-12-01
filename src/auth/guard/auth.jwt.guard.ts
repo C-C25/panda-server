@@ -18,11 +18,11 @@ export class AccessTokenGuard extends AuthGuard('access') {
     }
 
     if (info instanceof JsonWebTokenError) {
-      throw new UnauthorizedException(TOKEN_INVALID_MESSAGE);
+      throw new UnauthorizedException(TOKEN_ERROR_MESSAGE);
     }
 
     if (!user) {
-      throw new UnauthorizedException(TOKEN_ERROR_MESSAGE);
+      throw new UnauthorizedException(TOKEN_INVALID_MESSAGE);
     }
 
     return user;
@@ -39,11 +39,11 @@ export class RefreshTokenGuard extends AuthGuard('refresh') {
     }
 
     if (info instanceof JsonWebTokenError) {
-      throw new UnauthorizedException(TOKEN_INVALID_MESSAGE);
+      throw new UnauthorizedException(TOKEN_ERROR_MESSAGE);
     }
 
     if (!user) {
-      throw new UnauthorizedException(TOKEN_ERROR_MESSAGE);
+      throw new UnauthorizedException(TOKEN_INVALID_MESSAGE);
     }
 
     return user;
