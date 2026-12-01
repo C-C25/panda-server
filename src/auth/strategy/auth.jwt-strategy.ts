@@ -20,7 +20,7 @@ export class JwtAccessStrategy extends PassportStrategy(Strategy, 'access') {
   }
   validate(payload: JwtPayload) {
     // 어느 검사에서 실패 했는지 드러나지 않게 같은 메시지로 거절
-    if (payload.tokenType !== 'access' || !payload.sub) {
+    if (payload.tokenType !== 'access' || typeof payload.sub !== 'number') {
       throw new UnauthorizedException(TOKEN_INVALID_MESSAGE);
     }
 
@@ -42,7 +42,7 @@ export class JwtRefreshStrategy extends PassportStrategy(Strategy, 'refresh') {
   }
   validate(payload: JwtPayload) {
     // 어느 검사에서 실패 했는지 드러나지 않게 같은 메시지로 거절
-    if (payload.tokenType !== 'refresh' || !payload.sub) {
+    if (payload.tokenType !== 'refresh' || typeof payload.sub !== 'number') {
       throw new UnauthorizedException(TOKEN_INVALID_MESSAGE);
     }
 

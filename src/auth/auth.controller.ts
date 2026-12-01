@@ -9,10 +9,20 @@ import {
 import { AuthService } from './auth.service';
 import { AuthRegisterDto } from './dto/auth.register.dto';
 import { LocalGuard } from './guard/auth.login.guard';
+import { RefreshTokenGuard } from './guard/auth.jwt.guard';
 
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
+
+  @HttpCode(200)
+  @UseGuards(RefreshTokenGuard)
+  @Post('token/access')
+  postAccessToken(@Req() req) {
+    const accessToken = this.authService.reissueAccessToken(req.user.sub);
+
+    return { accessToken };
+  }
 
   @Post('/register')
   async postRegister(@Body() dto: AuthRegisterDto) {

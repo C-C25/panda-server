@@ -21,6 +21,10 @@ export class AuthService {
     private readonly jwtService: JwtService,
   ) {}
 
+  reissueAccessToken(userId: number) {
+    return this.signToken(userId, 'access');
+  }
+
   private signToken(userId: number, tokenType: 'access' | 'refresh') {
     const payload: JwtPayload = {
       sub: userId,
