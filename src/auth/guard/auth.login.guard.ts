@@ -1,6 +1,5 @@
 import {
   BadRequestException,
-  ExecutionContext,
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
@@ -8,7 +7,7 @@ import { AuthGuard } from '@nestjs/passport';
 import {
   LOGIN_FAILED_MESSAGE,
   MISSING_CREDENTIALS_MESSAGE,
-} from '../../common/const/env-keys-values';
+} from '../../common/const/auth-messages';
 
 @Injectable()
 export class LocalGuard extends AuthGuard('local') {
