@@ -11,6 +11,7 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import { UserEntity } from '../users/entities/user.entity';
 import { LOGIN_FAILED_MESSAGE } from '../common/const/auth-messages';
+import { JwtPayload } from './const/auth.jwt.payload';
 
 @Injectable()
 export class AuthService {
@@ -21,7 +22,7 @@ export class AuthService {
   ) {}
 
   private signToken(userId: number, tokenType: 'access' | 'refresh') {
-    const payload = {
+    const payload: JwtPayload = {
       sub: userId,
       tokenType, // tokenType: tokenType,
     };

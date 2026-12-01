@@ -3,11 +3,20 @@ import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
 import { UsersModule } from '../users/users.module';
 import { JwtModule } from '@nestjs/jwt';
-import { LoginStrategy } from './strategy/auth.local-strategy';
+import { LocalStrategy } from './strategy/auth.local-strategy';
+import {
+  JwtAccessStrategy,
+  JwtRefreshStrategy,
+} from './strategy/auth.jwt-strategy';
 
 @Module({
   imports: [JwtModule.register({}), UsersModule],
   controllers: [AuthController],
-  providers: [LoginStrategy, AuthService],
+  providers: [
+    LocalStrategy,
+    AuthService,
+    JwtAccessStrategy,
+    JwtRefreshStrategy,
+  ],
 })
 export class AuthModule {}
