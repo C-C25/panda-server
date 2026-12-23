@@ -14,6 +14,7 @@ import { HttpExceptionFilter } from './common/exception-filters/http.exception-f
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
+import { RegionsModule } from './regions/regions.module';
 
 @Module({
   imports: [
@@ -36,6 +37,7 @@ import { AuthModule } from './auth/auth.module';
     }),
     UsersModule,
     AuthModule,
+    RegionsModule,
   ],
   controllers: [AppController],
   providers: [
