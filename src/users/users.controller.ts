@@ -17,7 +17,10 @@ export class UsersController {
 
   @UseGuards(AccessTokenGuard)
   @Patch('/me')
-  async getRegions(@User('sub') userId: number, @Body() dto: RegionUpdateDto) {
+  async patchRegions(
+    @User('sub') userId: number,
+    @Body() dto: RegionUpdateDto,
+  ) {
     return this.usersService.saveRegions(userId, dto.regionId);
   }
 }

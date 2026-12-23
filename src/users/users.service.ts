@@ -45,6 +45,7 @@ export class UsersService {
   async findUserById(id: number) {
     const user = await this.userRepo.findOne({
       where: { id },
+      relations: { region: true },
     });
 
     return user;
