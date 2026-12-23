@@ -1,6 +1,7 @@
-import { Column, Entity } from 'typeorm';
+import { Column, Entity, ManyToOne } from 'typeorm';
 import { CoreEntity } from '../../common/entities/base_entity';
 import { Exclude } from 'class-transformer';
+import { RegionsEntity } from '../../regions/entities/regions.entity';
 
 @Entity('users')
 export class UserEntity extends CoreEntity {
@@ -23,6 +24,11 @@ export class UserEntity extends CoreEntity {
     select: false, // password 공개 여부 X
   })
   password!: string;
+
+  @ManyToOne(() => RegionsEntity, (region) => region.users, {
+    nullable: true,
+  })
+  region!: RegionsEntity | null;
 
   // TODO auth 완료 후 추가 예정
   // role,
