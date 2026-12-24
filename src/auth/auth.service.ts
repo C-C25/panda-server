@@ -9,7 +9,7 @@ import {
   ENV_JWT_REFRESH_SECRET_KEY,
 } from '../common/const/env-keys-values';
 import { JwtService } from '@nestjs/jwt';
-import { UserEntity } from '../users/entities/user.entity';
+import { UsersEntity } from '../users/entities/users.entity';
 import { LOGIN_FAILED_MESSAGE } from '../common/const/auth-messages';
 import { JwtPayload } from './const/auth.jwt.payload';
 
@@ -62,7 +62,7 @@ export class AuthService {
     return this.issueTokens(newUser.id);
   }
 
-  async validateUser(user: Pick<UserEntity, 'email' | 'password'>) {
+  async validateUser(user: Pick<UsersEntity, 'email' | 'password'>) {
     const existingUser = await this.usersService.findByEmail(user.email);
 
     if (!existingUser) {
