@@ -1,6 +1,6 @@
 import { Column, Entity, OneToMany } from 'typeorm';
 import { CoreEntity } from '../../common/entities/base_entity';
-import { UserEntity } from '../../users/entities/user.entity';
+import { UsersEntity } from '../../users/entities/users.entity';
 
 @Entity('regions')
 export class RegionsEntity extends CoreEntity {
@@ -13,6 +13,6 @@ export class RegionsEntity extends CoreEntity {
   @Column()
   fullName!: string;
 
-  @OneToMany(() => UserEntity, (user) => user.region?.fullName)
-  users!: UserEntity[];
+  @OneToMany(() => UsersEntity, (user) => user.region?.fullName)
+  users!: UsersEntity[];
 }
