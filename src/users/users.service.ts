@@ -5,7 +5,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { UserEntity } from './entities/user.entity';
+import { UsersEntity } from './entities/users.entity';
 import { Repository } from 'typeorm';
 import { NOT_USER_ERROR_MESSAGE } from '../common/const/auth-messages';
 import { RegionsService } from '../regions/regions.service';
@@ -13,8 +13,8 @@ import { RegionsService } from '../regions/regions.service';
 @Injectable()
 export class UsersService {
   constructor(
-    @InjectRepository(UserEntity)
-    private readonly userRepo: Repository<UserEntity>,
+    @InjectRepository(UsersEntity)
+    private readonly userRepo: Repository<UsersEntity>,
     private readonly regionsService: RegionsService,
   ) {}
 
@@ -70,7 +70,7 @@ export class UsersService {
     };
   }
 
-  async createUser(user: Pick<UserEntity, 'email' | 'password' | 'nickname'>) {
+  async createUser(user: Pick<UsersEntity, 'email' | 'password' | 'nickname'>) {
     const existsByEmail = await this.userRepo.exists({
       where: { email: user.email },
     });

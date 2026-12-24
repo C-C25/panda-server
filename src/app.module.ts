@@ -15,6 +15,7 @@ import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { RegionsModule } from './regions/regions.module';
+import { ProductsModule } from './products/products.module';
 
 @Module({
   imports: [
@@ -38,6 +39,7 @@ import { RegionsModule } from './regions/regions.module';
     UsersModule,
     AuthModule,
     RegionsModule,
+    ProductsModule,
   ],
   controllers: [AppController],
   providers: [

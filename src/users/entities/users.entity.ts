@@ -1,10 +1,11 @@
-import { Column, Entity, ManyToOne } from 'typeorm';
+import { Column, Entity, ManyToOne, OneToMany } from 'typeorm';
 import { CoreEntity } from '../../common/entities/base_entity';
 import { Exclude } from 'class-transformer';
 import { RegionsEntity } from '../../regions/entities/regions.entity';
+import { ProductsEntity } from '../../products/entities/products.entity';
 
 @Entity('users')
-export class UserEntity extends CoreEntity {
+export class UsersEntity extends CoreEntity {
   @Column({
     unique: true,
     nullable: false, // 기본 false 이나 명시.
@@ -29,6 +30,9 @@ export class UserEntity extends CoreEntity {
     nullable: true,
   })
   region!: RegionsEntity | null;
+
+  @OneToMany(() => ProductsEntity, (products) => products.seller)
+  products!: ProductsEntity[];
 
   // TODO auth 완료 후 추가 예정
   // role,
