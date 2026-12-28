@@ -33,7 +33,4 @@ export class UsersEntity extends CoreEntity {
 
   @OneToMany(() => ProductsEntity, (products) => products.seller)
   products!: ProductsEntity[];
-
-  // TODO auth 완료 후 추가 예정
-  // role,
 }
